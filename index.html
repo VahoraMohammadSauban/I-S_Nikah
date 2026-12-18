@@ -27,10 +27,10 @@ const INVITE = {
   hijri:   "23 Rajab 1448 AH",
   hijriAr: "٢٣ رجب ١٤٤٨ هـ",
 
-  // Venue timeline, in order. "map" is what Google Maps searches for.
+  // Venue timeline, in order. "map" is what Google Maps searches for; "link" (optional) is an exact Maps pin used instead.
   venues: [
-    { event: "Nikah",  time: "5:00 PM", name: "Masjid Abdullah", address: "Anand, Gujarat", map: "Masjid Abdullah, Anand, Gujarat" },
-    { event: "Dinner", time: "8:00 PM", name: "Mokopani Farm",   address: "Anand, Gujarat", map: "Mokopani Farm, Anand, Gujarat" },
+    { event: "Nikah",  time: "5:00 PM", name: "Masjid Abdullah", address: "Anand, Gujarat", map: "Masjid Abdullah, Anand, Gujarat", link: "https://maps.app.goo.gl/6GTLWHRGtpYmZnnz8" },
+    { event: "Dinner", time: "8:00 PM", name: "Mokopani Farm",   address: "Anand, Gujarat", map: "Mokopani Farm, Anand, Gujarat", link: "https://maps.app.goo.gl/h4vZ54Axbg7MZqqS6" },
   ],
 
   // Private photos: encrypted .bin files (made by tools/encrypt-photos.mjs). They only appear
@@ -692,7 +692,7 @@ $("#vcards").innerHTML = C.venues.map(v => `<div class="vcard">
   <div class="vl">Venue</div>
   <div class="vn">${v.name}</div>
   <div class="va">${v.address}</div>
-  <a class="btn gold" href="${mapsUrl(v.map || v.name + ", " + v.address)}" target="_blank" rel="noopener">${pin}View on Google Maps</a></div>`).join("");
+  <a class="btn gold" href="${v.link || mapsUrl(v.map || v.name + ", " + v.address)}" target="_blank" rel="noopener">${pin}View on Google Maps</a></div>`).join("");
 
 const fmt = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
 $("#saveDate").href = "https://calendar.google.com/calendar/render?action=TEMPLATE" +
